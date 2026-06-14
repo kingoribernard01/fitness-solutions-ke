@@ -15,9 +15,7 @@ export default function FeaturedProjects() {
         "Hospitality Guest Wellness KPI upgraded to 98.7%",
         "Over 450 new high-paying local corporate members onboarded"
       ],
-      image: "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&q=80&w=800",
-      photoDirection: "Architectural composition. Focus on premium wood textures seamlessly merging with structural steel, golden natural lighting, authentic shadows.",
-      goal: "Generate aspirational trust. Position as a standard hotel amenity savior."
+      image: "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&q=80&w=800"
     },
     {
       id: "safaricom",
@@ -30,9 +28,7 @@ export default function FeaturedProjects() {
         "Integrated dual-redundancy SLA maintenance contract",
         "Advanced digital diagnostic screens synced to active wrist-tags"
       ],
-      image: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&q=80&w=800",
-      photoDirection: "Wide-angle luxury real-estate exposure. Minimalistic glass walls showing active, polished corporate team members in fluid movement.",
-      goal: "Prove capability of enterprise-level logistics, custom digital ecosystems."
+      image: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&q=80&w=800"
     },
     {
       id: "alpha-peak",
@@ -45,9 +41,7 @@ export default function FeaturedProjects() {
         "Integrated computerized floor ventilation and aroma therapy systems",
         "Zero equipment maintenance downtime logged in 18 months"
       ],
-      image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=800",
-      photoDirection: "Perfect grid alignment, moody lighting contrasting warm LED light trims against concrete pillars, heavy machinery in crisp clean focus.",
-      goal: "Express extreme technical strength, safety compliance, structural design weight capability."
+      image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=800"
     },
     {
       id: "academy",
@@ -60,9 +54,7 @@ export default function FeaturedProjects() {
         "Accommodates up to 180 student-athletes daily",
         "0 injuries reported since immediate operational handoff"
       ],
-      image: "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&q=80&w=800",
-      photoDirection: "Clean natural sunlight falling across uniform sports running turf floor, organized resistance stations, crisp school branding accents.",
-      goal: "Demonstrate strict duty of care compliance, safety-critical architecture."
+      image: "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&q=80&w=800"
     },
     {
       id: "solitaire",
@@ -75,9 +67,7 @@ export default function FeaturedProjects() {
         "Minimal footprint design using dynamic dual-function cable pulleys",
         "Acoustic composite plates placed under structural beams"
       ],
-      image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&q=80&w=800",
-      photoDirection: "Breathtaking twilight architectural panorama. Sky blue pools and dark orange horizon reflecting off polished steel treadmill bars.",
-      goal: "Connect premium wellness to elevated property valuation standards."
+      image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&q=80&w=800"
     }
   ];
 
@@ -155,17 +145,6 @@ export default function FeaturedProjects() {
               {/* Image Frame Rim */}
               <div className="absolute inset-0 border border-white/[0.05] pointer-events-none rounded-[2.50rem]" />
               <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-transparent to-transparent pointer-events-none" />
-
-              {/* Floor Plan Specs Info Overlay */}
-              <div className="absolute bottom-6 left-6 right-6 p-4 bg-zinc-950/90 backdrop-blur-md rounded-2xl border border-zinc-800 text-[9px] font-mono text-zinc-400 block sm:flex justify-between items-center gap-4 space-y-2 sm:space-y-0 text-left">
-                <div>
-                  <span className="text-amber-500 uppercase font-extrabold block mb-0.5">PHOTOGRAPHY GUIDELINE:</span>
-                  <span>{projects[activeIndex].photoDirection}</span>
-                </div>
-                <div className="shrink-0 text-right font-bold text-amber-500">
-                  REF: FS-P_{projects[activeIndex].id.toUpperCase()}
-                </div>
-              </div>
             </div>
 
             {/* Project Copy / Metadata Side */}
@@ -203,14 +182,6 @@ export default function FeaturedProjects() {
                     </li>
                   ))}
                 </ul>
-              </div>
-
-              {/* Intent note */}
-              <div className="p-3 bg-zinc-900/30 border border-zinc-900 rounded-2xl flex items-start gap-2.5">
-                <div className="text-[10px] text-zinc-500 leading-normal">
-                  <span className="font-bold text-zinc-400 block mb-0.5 uppercase tracking-wide">EMOTIONAL INTENT:</span>
-                  {projects[activeIndex].goal}
-                </div>
               </div>
 
             </div>

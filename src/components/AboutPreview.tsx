@@ -43,12 +43,6 @@ export default function AboutPreview() {
             {/* Fine aesthetic border over top */}
             <div className="absolute inset-0 border border-white/[0.05] pointer-events-none rounded-[2.5rem]" />
             <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent pointer-events-none" />
-
-            {/* Float Calibration overlay */}
-            <div className="absolute bottom-6 left-6 right-6 p-4 bg-zinc-950/90 backdrop-blur-md rounded-2xl border border-zinc-800 text-[8.5px] font-mono text-zinc-400 space-y-1 text-left">
-              <span className="text-amber-500 uppercase font-extrabold block">STUDIO COMPOSITION GUIDELINE</span>
-              <p className="leading-relaxed">A pristine leadership project consultation room in Nairobi. Architects and biomechanists examining layout floor blueprints in unified focus.</p>
-            </div>
           </div>
 
           {/* Right Column: Mission statement and Details */}
@@ -99,12 +93,6 @@ export default function AboutPreview() {
 
           </div>
 
-        </div>
-
-        {/* Dynamic section indicator */}
-        <div className="mt-16 pt-8 border-t border-zinc-900/60 flex flex-col md:flex-row justify-between text-[10px] uppercase font-mono tracking-widest text-zinc-600 gap-4">
-          <div>PHOTOGRAPHY DIRECTION: Natural daylight exposure • Real architectural textures • Sincere facial values</div>
-          <div>EMOTIONAL GOAL: Profound trust in founders • Commitment to East African commercial development</div>
         </div>
 
       </div>

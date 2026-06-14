@@ -26,32 +26,9 @@ import { Testimonial } from "./ui/testimonial-card";
 
 export default function ProjectsView({ onViewHome }: { onViewHome: () => void }) {
   const [selectedCategory, setSelectedCategory] = useState("all");
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    fullName: "",
-    org: "",
-    projectType: "Luxury Hotel Gym",
-    tel: "",
-    details: ""
-  });
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.fullName || !formData.tel) {
-      alert("Please provide at least your name and phone number.");
-      return;
-    }
-    setFormSubmitted(true);
-  };
-
   const handleWhatsAppClick = () => {
-    const message = encodeURIComponent(`Hello Fitness Solutions Kenya. Let's consult on our architectural fitness project: ${formData.projectType}.`);
-    window.open(`https://wa.me/254700000000?text=${message}`, "_blank");
+    const message = encodeURIComponent("Hello Fitness Solutions Kenya. Let's consult on our architectural fitness project and premium gym design.");
+    window.open(`https://wa.me/254701165550?text=${message}`, "_blank");
   };
 
   // Section 3: Featured Projects
@@ -254,12 +231,6 @@ export default function ProjectsView({ onViewHome }: { onViewHome: () => void })
             </div>
           </div>
 
-        </div>
-
-        {/* Photography instructions floating elegantly */}
-        <div className="absolute bottom-6 left-6 right-6 hidden md:flex justify-between text-[9px] font-mono tracking-widest text-zinc-600">
-          <div>PHOTOGRAPHY COORDINATES: Extreme wide architectural lenses • Natural evening light cascades • Zero stock artificiality</div>
-          <div>EMOTIONAL ARCHITECTURE: Unyielding local performance & absolute scale dominance</div>
         </div>
 
       </section>
@@ -808,8 +779,7 @@ export default function ProjectsView({ onViewHome }: { onViewHome: () => void })
 
                 <button 
                   onClick={() => {
-                    const el = document.getElementById("lead-card-form");
-                    if (el) el.scrollIntoView({ behavior: "smooth" });
+                    window.location.hash = "#/contact";
                   }}
                   className="w-full p-4 rounded-2xl bg-white hover:bg-amber-500 hover:text-zinc-950 active:scale-98 text-zinc-950 font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-2.5 transition-all cursor-pointer"
                 >
@@ -819,7 +789,7 @@ export default function ProjectsView({ onViewHome }: { onViewHome: () => void })
 
                 <div className="p-4 bg-zinc-900/60 border border-zinc-800 rounded-2xl text-xs space-y-2 font-mono text-zinc-400">
                   <span className="text-[10px] font-bold text-amber-500 uppercase block pb-1 border-b border-zinc-850">DIRECT COORDINATES //</span>
-                  <p>TEL: <a href="tel:+254712345678" className="hover:text-amber-500 font-bold text-zinc-200">0712 345 678</a></p>
+                  <p>TEL: <a href="tel:+254701165550" className="hover:text-amber-500 font-bold text-zinc-200">+254 701 165 550</a> / <a href="tel:+254721638968" className="hover:text-amber-500 font-bold text-zinc-200">+254 721 638 968</a></p>
                   <p>EMAIL: <a href="mailto:projects@fitnesssolutions.co.ke" className="hover:text-amber-500 font-bold text-zinc-200">projects@fitnesssolutions.co.ke</a></p>
                   <p>SUITE: Halmstad House, Karen Bypass, Nairobi</p>
                 </div>
@@ -827,140 +797,37 @@ export default function ProjectsView({ onViewHome }: { onViewHome: () => void })
             </div>
 
             {/* Structured Card Request forms */}
-            <div id="lead-card-form" className="lg:col-span-7 bg-zinc-900/60 backdrop-blur-md border border-zinc-850 p-8 rounded-[2rem] shadow-2xl relative w-full">
-              <AnimatePresence mode="wait">
-                {!formSubmitted ? (
-                  <motion.form 
-                    key="form"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    onSubmit={handleSubmit}
-                    className="space-y-5"
-                  >
-                    <div>
-                      <span className="text-[9px] font-mono text-amber-500 font-extrabold uppercase">FS-PRO SECURE DATA CORE</span>
-                      <h3 className="text-xl font-bold text-white uppercase tracking-tight">Request Architectural Audit</h3>
-                    </div>
+            <div id="lead-card-form" className="lg:col-span-7 bg-zinc-900/60 backdrop-blur-md border border-zinc-850 p-8 md:p-12 rounded-[2rem] shadow-2xl relative w-full flex flex-col justify-between min-h-[400px]">
+              <div className="space-y-4 text-left">
+                <span className="text-[9px] font-mono text-amber-500 font-extrabold uppercase block">
+                  FS-PRO SECURE DATA CORE
+                </span>
+                <h3 className="text-3xl font-light text-white leading-tight uppercase tracking-tight">
+                  Request Architectural Audit
+                </h3>
+                <p className="text-zinc-400 text-sm font-light leading-relaxed">
+                  The primary project submission module has been relocated to our central Contact page for streamlined B2B clearance. 
+                  Submit your site dimensions and programmatic requirements, and our resident architectural planners will finalize your custom mockups.
+                </p>
+              </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="space-y-1">
-                        <label className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block pb-1">Full Name *</label>
-                        <input 
-                          type="text" 
-                          name="fullName"
-                          required
-                          value={formData.fullName}
-                          onChange={handleInputChange}
-                          className="w-full p-3 bg-zinc-950 border border-zinc-800 rounded-xl text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-amber-500 transition-colors"
-                          placeholder="David Ondari"
-                        />
-                      </div>
-                      <div className="space-y-1">
-                        <label className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block pb-1">Phone Number *</label>
-                        <input 
-                          type="tel" 
-                          name="tel"
-                          required
-                          value={formData.tel}
-                          onChange={handleInputChange}
-                          className="w-full p-3 bg-zinc-950 border border-zinc-800 rounded-xl text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-amber-500 transition-colors"
-                          placeholder="+254 7..."
-                        />
-                      </div>
-                    </div>
+              <div className="space-y-4 pt-6">
+                <button 
+                  onClick={() => {
+                    window.location.hash = "#/contact";
+                  }}
+                  className="w-full py-4 rounded-xl bg-amber-500 hover:bg-white text-zinc-950 font-bold text-xs uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer active:translate-y-0.5"
+                >
+                  <span>Go to Core Contact Form</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="space-y-1">
-                        <label className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block pb-1">organization name</label>
-                        <input 
-                          type="text" 
-                          name="org"
-                          value={formData.org}
-                          onChange={handleInputChange}
-                          className="w-full p-3 bg-zinc-950 border border-zinc-800 rounded-xl text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-amber-500 transition-colors"
-                          placeholder="Luxury Hotel Serena / Private Residence"
-                        />
-                      </div>
-                      <div className="space-y-1">
-                        <label className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block pb-1">PROJECT TYPE</label>
-                        <select 
-                          name="projectType"
-                          value={formData.projectType}
-                          onChange={handleInputChange}
-                          className="w-full p-3 bg-zinc-950 border border-zinc-800 rounded-xl text-xs text-zinc-300 focus:outline-none focus:border-amber-500 transition-colors"
-                        >
-                          <option value="Luxury Hotel Gym">Luxury Hotel Gym Suite</option>
-                          <option value="Corporate Center">Corporate Wellness Hub</option>
-                          <option value="Commercial Complex">Commercial Peak Club</option>
-                          <option value="Residential Gym">Apartment Custom Gym</option>
-                          <option value="Private Home Sanctuary">Private Private Space</option>
-                        </select>
-                      </div>
-                    </div>
-
-                    <div className="space-y-1">
-                      <label className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block pb-1">Dimension coordinates or details (m²)</label>
-                      <textarea 
-                        name="details"
-                        rows={3}
-                        value={formData.details}
-                        onChange={handleInputChange}
-                        className="w-full p-3 bg-zinc-950 border border-zinc-800 rounded-xl text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-amber-500 transition-colors resize-none"
-                        placeholder="approx 120m² penthouse layout requested..."
-                      />
-                    </div>
-
-                    <button 
-                      type="submit"
-                      className="w-full py-4 rounded-xl bg-amber-500 hover:bg-white text-zinc-900 font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-2 transition-all cursor-pointer font-mono"
-                    >
-                      <span>Submit Strategic Proposal Request</span>
-                      <Send className="w-3.5 h-3.5" />
-                    </button>
-
-                  </motion.form>
-                ) : (
-                  <motion.div 
-                    key="success"
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="space-y-6 text-center py-12"
-                  >
-                    <div className="w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto border border-emerald-500/30">
-                      <Check className="w-8 h-8" />
-                    </div>
-                    <div>
-                      <h3 className="text-2xl font-bold text-white">Coordinates Registered</h3>
-                      <p className="text-zinc-400 text-xs max-w-sm mx-auto mt-2">
-                        Thank you, <span className="font-bold text-white">{formData.fullName}</span>. Your request for a <span className="text-amber-400 font-bold">{formData.projectType}</span> layout review has been recorded.
-                      </p>
-                    </div>
-
-                    <div className="p-4 bg-zinc-950 rounded-2xl max-w-sm mx-auto border border-zinc-850 text-left space-y-1.5 text-[10px] font-mono text-zinc-400">
-                      <p className="text-amber-500 font-extrabold uppercase">NEXT STEPS:</p>
-                      <p>1. Call validation to <span className="text-white font-bold">{formData.tel}</span> inside 4 hours.</p>
-                      <p>2. Generation of customized 3D spatial templates.</p>
-                      <p>3. Site visit schedule clearance from Nairobi.</p>
-                    </div>
-
-                    <button 
-                      onClick={() => setFormSubmitted(false)}
-                      className="px-6 py-2 bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold uppercase tracking-widest rounded-xl transition-all cursor-pointer"
-                    >
-                      Modify Registry
-                    </button>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                <p className="text-[10px] text-zinc-500 text-center font-mono uppercase tracking-wider">
+                  &bull; ASSIGNED PLANNER RESPONSE SLA: 3 HOURS &bull;
+                </p>
+              </div>
             </div>
 
-          </div>
-
-          {/* Apple style calibration coordinates footer */}
-          <div className="mt-16 pt-8 border-t border-zinc-900/60 flex flex-col md:flex-row justify-between text-[10px] uppercase font-mono tracking-widest text-zinc-600 gap-4 text-left">
-            <div>SYSTEM COMPILED: B2B Portfolio Interface • Kenya Calibration Core • Verified Operations Register</div>
-            <div>EMOTIONAL CLOSURE: Irresistible desire to commission • Risk mitigation absolute</div>
           </div>
 
         </div>

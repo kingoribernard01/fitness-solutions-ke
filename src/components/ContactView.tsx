@@ -85,7 +85,7 @@ export default function ContactView({ onViewHome }: { onViewHome: () => void }) 
 
   const handleWhatsAppClick = () => {
     const defaultText = `Hello Fitness Solutions Kenya team, I would like to consult on an upcoming fitness project: ${formData.projectType || "General Consultation"}.`;
-    window.open(`https://wa.me/254700000000?text=${encodeURIComponent(defaultText)}`, "_blank");
+    window.open(`https://wa.me/254701165550?text=${encodeURIComponent(defaultText)}`, "_blank");
   };
 
   const handleEmailClick = () => {
@@ -392,7 +392,7 @@ export default function ContactView({ onViewHome }: { onViewHome: () => void }) 
               />
               <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-transparent to-transparent pointer-events-none" />
               <div className="absolute bottom-6 left-6 p-4 bg-zinc-950/95 border border-zinc-905 rounded-2xl text-[9px] font-mono text-zinc-400">
-                PLANNING ROOM // PROJECT ID: FS-KE-2026
+                PLANNING ROOM // DESIGN STUDIO NAIROBI
               </div>
             </div>
 
@@ -432,14 +432,29 @@ export default function ContactView({ onViewHome }: { onViewHome: () => void }) 
                   Speak directly with a senior fitness engineering advisor for immediate coordination, site feasibility feedback, and scheduling.
                 </p>
               </div>
-              <div className="pt-6 border-t border-zinc-805 space-y-4">
-                <span className="text-white text-lg font-mono font-bold block">+254 (0) 700 000 000</span>
-                <a 
-                  href="tel:+254700000000"
-                  className="w-full py-4 rounded-xl bg-zinc-950 hover:bg-white text-zinc-400 hover:text-zinc-950 text-xs font-bold uppercase tracking-widest text-center transition-all block"
-                >
-                  Call Now
-                </a>
+              <div className="pt-6 border-t border-zinc-805 space-y-4 font-mono text-sm">
+                <div className="flex justify-between items-center text-zinc-300">
+                  <span>Line 1:</span>
+                  <a href="tel:+254701165550" className="text-white hover:text-amber-500 font-bold">+254 701 165 550</a>
+                </div>
+                <div className="flex justify-between items-center text-zinc-300 pb-1">
+                  <span>Line 2:</span>
+                  <a href="tel:+254721638968" className="text-white hover:text-amber-500 font-bold">+254 721 638 968</a>
+                </div>
+                <div className="grid grid-cols-2 gap-2 pt-2">
+                  <a 
+                    href="tel:+254701165550"
+                    className="py-3.5 rounded-xl bg-zinc-950 hover:bg-white text-zinc-400 hover:text-zinc-950 text-[10px] font-bold uppercase tracking-widest text-center transition-all block"
+                  >
+                    Call Line 1
+                  </a>
+                  <a 
+                    href="tel:+254721638968"
+                    className="py-3.5 rounded-xl bg-zinc-950 hover:bg-white text-zinc-400 hover:text-zinc-950 text-[10px] font-bold uppercase tracking-widest text-center transition-all block"
+                  >
+                    Call Line 2
+                  </a>
+                </div>
               </div>
             </div>
 
@@ -1241,7 +1256,7 @@ export default function ContactView({ onViewHome }: { onViewHome: () => void }) 
               WhatsApp Us
             </button>
             <a 
-              href="tel:+254700000000"
+              href="tel:+254701165550"
               className="px-6 py-4 rounded-full border border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-white text-xs font-bold uppercase tracking-widest transition-colors"
             >
               Call Us

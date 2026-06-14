@@ -29,33 +29,10 @@ import {
 } from "lucide-react";
 
 export default function SolutionsView({ onViewHome }: { onViewHome: () => void }) {
-  // Contact state
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    fullName: "",
-    org: "",
-    projectType: "Corporate",
-    tel: "",
-    details: ""
-  });
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.fullName || !formData.tel) {
-      alert("Please provide your name and telephone contact.");
-      return;
-    }
-    setFormSubmitted(true);
-  };
-
+  // Custom handler for WhatsApp redirection
   const handleWhatsAppClick = () => {
-    const message = encodeURIComponent(`Hello Fitness Solutions Kenya. I am interested in your solutions for dynamic ${formData.projectType || 'projects'}.`);
-    window.open(`https://wa.me/254700000000?text=${message}`, "_blank");
+    const message = encodeURIComponent("Hello Fitness Solutions Kenya. I am interested in your custom solutions and luxury gym setup.");
+    window.open(`https://wa.me/254701165550?text=${message}`, "_blank");
   };
 
   // Section 9: Our Process Steps
@@ -898,8 +875,7 @@ export default function SolutionsView({ onViewHome }: { onViewHome: () => void }
 
                 <button 
                   onClick={() => {
-                    const el = document.getElementById("lead-form-anchor");
-                    if (el) el.scrollIntoView({ behavior: "smooth" });
+                    window.location.hash = "#/contact";
                   }}
                   className="w-full p-4 rounded-2xl bg-white text-zinc-950 hover:bg-amber-500 hover:text-zinc-950 active:scale-98 font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
                 >
@@ -910,7 +886,7 @@ export default function SolutionsView({ onViewHome }: { onViewHome: () => void }
                 <div className="p-4 bg-zinc-900/60 border border-zinc-800 rounded-2xl text-left font-mono">
                   <span className="text-[9px] uppercase tracking-widest text-zinc-500 font-extrabold block mb-1.5">OFFICE COORDINATES //</span>
                   <div className="text-xs text-zinc-400 space-y-1">
-                    <p>TEL: <span className="text-white hover:text-amber-500">0711 500 600</span> / <span className="text-white">0733 400 300</span></p>
+                    <p>TEL: <a href="tel:+254701165550" className="text-white hover:text-amber-500 font-bold">+254 701 165 550</a> / <a href="tel:+254721638968" className="text-white hover:text-amber-500 font-bold">+254 721 638 968</a></p>
                     <p>EMAIL: <span className="text-white">projects@fitnesssolutions.co.ke</span></p>
                     <p>HQ: Halmstad House, Karen Main Bypass, Nairobi, Kenya</p>
                   </div>
@@ -929,138 +905,36 @@ export default function SolutionsView({ onViewHome }: { onViewHome: () => void }
               </div>
             </div>
 
-            {/* Custom Lead Questionnaire Form */}
-            <div id="lead-form-anchor" className="lg:col-span-7 bg-zinc-900/40 backdrop-blur-md rounded-[2rem] border border-zinc-850 p-8 shadow-2xl relative">
-              <AnimatePresence mode="wait">
-                {!formSubmitted ? (
-                  <motion.form 
-                    key="solutions-lead-form"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    onSubmit={handleSubmit}
-                    className="space-y-5 text-left"
-                  >
-                    <div className="space-y-0.5">
-                      <span className="text-[9px] font-mono uppercase tracking-widest text-amber-400 font-extrabold block">B2B INITIATE FLOW</span>
-                      <h3 className="text-xl font-bold text-zinc-100">Bespoke Proposal Consultation</h3>
-                    </div>
+            {/* Redirection Panel for Core Contact Form */}
+            <div id="lead-form-anchor" className="lg:col-span-7 bg-zinc-900/40 backdrop-blur-md rounded-[2.5rem] border border-zinc-850 p-8 md:p-12 shadow-2xl relative flex flex-col justify-between min-h-[400px]">
+              <div className="space-y-4 text-left">
+                <span className="text-[10px] font-mono text-amber-500 font-extrabold uppercase tracking-widest block">
+                  EAST AFRICA PROPOSAL DESK
+                </span>
+                <h3 className="text-3xl font-light text-white leading-tight">
+                  Design Your Facility Live with Our Team
+                </h3>
+                <p className="text-zinc-400 text-sm font-light leading-relaxed">
+                  Our comprehensive, master alignment questionnaire is hosted on our main Contact page. 
+                  Take 3 minutes to submit your spatial coordinates, and our certified engineering planners will compile a complete 2D layout and 3D CAD modeling analysis for your project.
+                </p>
+              </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="space-y-1">
-                        <label className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 block">Full Name *</label>
-                        <input 
-                          type="text" 
-                          name="fullName"
-                          required
-                          value={formData.fullName}
-                          onChange={handleInputChange}
-                          placeholder="e.g. Bernard King'ori" 
-                          className="w-full p-3 bg-zinc-950 border border-zinc-800 rounded-xl text-xs text-white placeholder-zinc-700 focus:outline-none focus:border-amber-500"
-                        />
-                      </div>
-                      <div className="space-y-1">
-                        <label className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 block">Telephone Number *</label>
-                        <input 
-                          type="tel" 
-                          name="tel"
-                          required
-                          value={formData.tel}
-                          onChange={handleInputChange}
-                          placeholder="e.g. +254 711 500 600" 
-                          className="w-full p-3 bg-zinc-950 border border-zinc-800 rounded-xl text-xs text-white placeholder-zinc-700 focus:outline-none focus:border-amber-500"
-                        />
-                      </div>
-                    </div>
+              <div className="space-y-4 pt-6">
+                <button 
+                  onClick={() => {
+                    window.location.hash = "#/contact";
+                  }}
+                  className="w-full py-4 rounded-xl bg-amber-500 hover:bg-white text-zinc-950 font-bold text-xs uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer active:translate-y-0.5"
+                >
+                  <span>Go to Core Contact Form</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="space-y-1">
-                        <label className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 block">Organization Name / Venue</label>
-                        <input 
-                          type="text" 
-                          name="org"
-                          value={formData.org}
-                          onChange={handleInputChange}
-                          placeholder="e.g. Sarova Hotels" 
-                          className="w-full p-3 bg-zinc-950 border border-zinc-800 rounded-xl text-xs text-white placeholder-zinc-700 focus:outline-none focus:border-amber-500"
-                        />
-                      </div>
-                      <div className="space-y-1">
-                        <label className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 block">Project Category Layout</label>
-                        <select 
-                          name="projectType"
-                          value={formData.projectType}
-                          onChange={handleInputChange}
-                          className="w-full p-3 bg-zinc-950 border border-zinc-800 rounded-xl text-xs text-zinc-300 focus:outline-none focus:border-amber-500"
-                        >
-                          <option value="Home Gym">Home Gym Space</option>
-                          <option value="Hospitality">Hotel or Resort Complex</option>
-                          <option value="Commercial">Commercial Club Center</option>
-                          <option value="Apartment">Apartment or Residential Complex</option>
-                          <option value="Education">School or Athletic Academy</option>
-                          <option value="Corporate">Corporate Workspace suite</option>
-                        </select>
-                      </div>
-                    </div>
-
-                    <div className="space-y-1">
-                      <label className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 block">Floor measure detail & requirements</label>
-                      <textarea 
-                        name="details"
-                        rows={3}
-                        value={formData.details}
-                        onChange={handleInputChange}
-                        placeholder="e.g. Area metrics 120m², sub-ground level acoustics isolations required..."
-                        className="w-full p-3 bg-zinc-950 border border-zinc-800 rounded-xl text-xs text-white placeholder-zinc-750 placeholder-zinc-650 focus:outline-none focus:border-amber-500 resize-none"
-                      />
-                    </div>
-
-                    <button 
-                      type="submit"
-                      className="w-full py-4 rounded-xl bg-amber-500 hover:bg-white text-zinc-950 font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-2 transition-all cursor-pointer font-sans"
-                    >
-                      <span>Submit Strategic Study Request</span>
-                      <Send className="w-3.5 h-3.5" />
-                    </button>
-                    
-                    <p className="text-[9px] font-mono text-zinc-500 text-center uppercase tracking-wider">
-                      Your spatial variables are logged securely in Nairobi Headquarters. feasibility dispatch within 24 hours.
-                    </p>
-                  </motion.form>
-                ) : (
-                  <motion.div 
-                    key="solutions-success"
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="space-y-6 text-center py-12"
-                  >
-                    <div className="w-16 h-16 rounded-full bg-emerald-550 bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto border border-emerald-500/30">
-                      <Check className="w-8 h-8" />
-                    </div>
-
-                    <div className="space-y-2">
-                      <h3 className="text-2xl font-bold text-white">Study Registered</h3>
-                      <p className="text-xs text-zinc-400 max-w-sm mx-auto leading-relaxed">
-                        Thank you, <span className="text-white font-bold">{formData.fullName}</span>. Your request for a <span className="text-amber-500 font-bold">{formData.projectType}</span> feasibility analysis is securely queued.
-                      </p>
-                    </div>
-
-                    <div className="p-4 bg-zinc-950 rounded-2xl max-w-sm mx-auto text-left space-y-1 text-[10px] font-mono text-zinc-400 border border-zinc-900">
-                      <span className="text-amber-500 font-bold block">LOGGED COORDINATES:</span>
-                      <p>Validation: Active outbound queue &bull; {formData.tel}</p>
-                      <p>SLA Review: 3D CAD modeling within 18 hour schedule</p>
-                      <p>Dispatch: Direct on-site physical study coordination</p>
-                    </div>
-
-                    <button 
-                      onClick={() => setFormSubmitted(false)}
-                      className="px-6 py-2 bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all cursor-pointer"
-                    >
-                      Modify parameters
-                    </button>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                <p className="text-[10px] text-zinc-500 text-center font-mono leading-relaxed uppercase">
+                  &bull; GUARANTEED CALLBACK WITHIN 3 BUSINESS HOURS &bull;
+                </p>
+              </div>
             </div>
 
           </div>

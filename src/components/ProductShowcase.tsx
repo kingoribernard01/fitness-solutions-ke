@@ -193,22 +193,10 @@ export default function ProductShowcase() {
                   </div>
                 </div>
 
-                {/* Photography direction overlay block */}
-                <div className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none max-w-[200px] p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-[8px] font-mono text-zinc-500 leading-relaxed text-left">
-                  <span className="text-amber-500 font-extrabold uppercase block mb-0.5">IMAGE STANDARD:</span>
-                  Studio black gradient backdrop • Soft rim light catching mechanical dials • Premium tactile details.
-                </div>
-
               </motion.div>
             </AnimatePresence>
           </div>
 
-        </div>
-
-        {/* Dynamic section indicator */}
-        <div className="mt-16 pt-8 border-t border-zinc-900/60 flex flex-col md:flex-row justify-between text-[10px] uppercase font-mono tracking-widest text-zinc-600 gap-4">
-          <div>PHOTOGRAPHY DIRECTION: Extreme studio shadow contrast • Carbon values • Metallic highlight exposure</div>
-          <div>EMOTIONAL GOAL: Elevate equipment into museum-grade architectural collectibles</div>
         </div>
 
       </div>

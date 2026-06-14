@@ -33,33 +33,10 @@ export default function AboutView({ onViewHome }: { onViewHome: () => void }) {
   const [activeProcessStep, setActiveProcessStep] = useState<number>(0);
   const [hoveredValue, setHoveredValue] = useState<number | null>(null);
   
-  // Custom states for interactive contact form
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    fullName: "",
-    org: "",
-    projectType: "Hotel Fitness Space",
-    tel: "",
-    message: ""
-  });
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.fullName || !formData.tel) {
-      alert("Please enter both your name and mobile coordinates is required for safe delivery of project estimates.");
-      return;
-    }
-    setFormSubmitted(true);
-  };
-
+  // Custom handler for WhatsApp redirection from About page
   const handleWhatsAppRoute = () => {
-    const text = encodeURIComponent(`Hello Fitness Solutions Kenya team, I would like to consult on an upcoming project: ${formData.projectType}.`);
-    window.open(`https://wa.me/254700000000?text=${text}`, "_blank");
+    const text = encodeURIComponent("Hello Fitness Solutions Kenya team, I would like to consult on an upcoming facility project.");
+    window.open("https://wa.me/254701165550?text=" + text, "_blank");
   };
 
   const storyStages = [
@@ -392,7 +369,7 @@ export default function AboutView({ onViewHome }: { onViewHome: () => void }) {
                     </p>
                   </div>
 
-                  {/* MINI PHOTOGRAPHY CORRECTIONS VIEWPORT */}
+                  {/* STUDIO GALLERY PREVIEW */}
                   <div className="h-[260px] rounded-2xl overflow-hidden border border-zinc-800 relative bg-zinc-900">
                     <img 
                       src={
@@ -539,8 +516,8 @@ export default function AboutView({ onViewHome }: { onViewHome: () => void }) {
                     </p>
                   </div>
 
-                  <span className="text-xs text-zinc-650 text-zinc-600 font-mono mt-4">
-                    {`SYS_COORD_VAL // 0${idx + 1}`}
+                  <span className="text-xs text-zinc-600 font-mono mt-4">
+                    {`0${idx + 1}`}
                   </span>
                 </div>
               );
@@ -730,7 +707,7 @@ export default function AboutView({ onViewHome }: { onViewHome: () => void }) {
                     </div>
 
                     <div className="pt-3 border-t border-zinc-805 border-zinc-800 flex items-center justify-between text-[10px] font-mono text-zinc-500">
-                      <span>SEC_LEVEL // ARCH CERTIFIED</span>
+                      <span>CERTIFIED PORTFOLIO</span>
                       <span className="group-hover:text-amber-500 transition-colors uppercase font-bold text-[9px]">View Project Gallery →</span>
                     </div>
                   </div>
@@ -1109,121 +1086,43 @@ export default function AboutView({ onViewHome }: { onViewHome: () => void }) {
           </div>
 
           {/* ACTIVE ADVISORY CONTACT PLATFORM */}
-          <div className="lg:col-span-5 bg-zinc-900/90 border border-zinc-850 rounded-[2.5rem] p-8 md:p-10 shadow-2xl relative">
-            <h3 className="text-xl font-bold text-white mb-6 uppercase tracking-wider">Strategic Project Assessment</h3>
-            
-            {formSubmitted ? (
-              <motion.div 
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="space-y-6 text-center py-8"
+          <div className="lg:col-span-5 bg-zinc-900/90 backdrop-blur-md border border-zinc-850 rounded-[2.5rem] p-8 md:p-10 shadow-2xl relative flex flex-col justify-between space-y-8 min-h-[360px]">
+            <div className="space-y-4 text-left">
+              <span className="text-[10px] font-mono text-amber-500 font-extrabold uppercase tracking-widest block">
+                SECURE ACCESS PROTOCOL
+              </span>
+              <h3 className="text-2xl font-light text-white leading-tight">
+                Our Dedicated Contact Page is Waiting
+              </h3>
+              <p className="text-zinc-400 text-xs font-light leading-relaxed">
+                Connect directly with our Karen headquarters team. Our architectural design draftsmen, equipment technicians, and maintenance planners are ready to receive your parameters.
+              </p>
+            </div>
+
+            <div className="space-y-3.5">
+              <button 
+                onClick={() => {
+                  window.location.hash = "#/contact";
+                }}
+                className="w-full py-4 rounded-xl bg-amber-500 hover:bg-white text-zinc-950 font-bold text-xs uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer block text-center active:translate-y-0.5"
               >
-                <div className="w-16 h-16 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mx-auto">
-                  <Check className="w-8 h-8 text-amber-500" />
-                </div>
-                <div className="space-y-2">
-                  <p className="text-white font-bold text-lg">Assess Logged Successfully</p>
-                  <p className="text-zinc-400 text-xs">
-                    Hello <span className="text-white font-semibold">{formData.fullName}</span>, your coordinate set has been dispatched to our Karen regional supervisor. We will contact you at <span className="text-white font-semibold">{formData.tel}</span> shortly.
-                  </p>
-                </div>
-                <button
-                  onClick={() => setFormSubmitted(false)}
-                  className="px-6 py-2.5 rounded-full border border-zinc-800 text-[10px] font-mono hover:text-white uppercase tracking-widest text-zinc-500 hover:border-zinc-700"
-                >
-                  Edit Coordinates
-                </button>
-              </motion.div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="space-y-1">
-                  <label className="text-[10px] uppercase font-mono tracking-widest font-bold text-zinc-400 block">Organization / Project Name</label>
-                  <input 
-                    type="text" 
-                    name="org"
-                    value={formData.org}
-                    onChange={handleInputChange}
-                    placeholder="e.g. Serengeti Luxury Lodge"
-                    className="w-full bg-zinc-950 border border-zinc-850 rounded-xl px-4 py-3 text-white text-xs font-light placeholder:text-zinc-700 focus:outline-none focus:border-amber-500/45"
-                  />
-                </div>
+                <span>Proceed to Contact Form</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
 
-                <div className="space-y-1">
-                  <label className="text-[10px] uppercase font-mono tracking-widest font-bold text-zinc-400 block">Lead Coordinator Full Name *</label>
-                  <input 
-                    type="text" 
-                    name="fullName"
-                    value={formData.fullName}
-                    onChange={handleInputChange}
-                    required
-                    placeholder="e.g. James Mwaniki"
-                    className="w-full bg-zinc-950 border border-zinc-850 rounded-xl px-4 py-3 text-white text-xs font-light placeholder:text-zinc-700 focus:outline-none focus:border-amber-500/45"
-                  />
-                </div>
+              <button 
+                type="button"
+                onClick={handleWhatsAppRoute}
+                className="w-full py-3.5 rounded-xl border border-zinc-800 hover:border-emerald-500/20 bg-zinc-950 text-zinc-400 hover:text-white font-bold text-xs uppercase tracking-widest transition-colors flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                <span>WhatsApp Live Advisor</span>
+              </button>
+            </div>
 
-                <div className="space-y-1">
-                  <label className="text-[10px] uppercase font-mono tracking-widest font-bold text-zinc-400 block">Project Category Type</label>
-                  <select 
-                    name="projectType"
-                    value={formData.projectType}
-                    onChange={handleInputChange}
-                    className="w-full bg-zinc-950 border border-zinc-850 rounded-xl px-4 py-3 text-zinc-300 text-xs focus:outline-none focus:border-amber-500/45 font-mono"
-                  >
-                    <option value="Hotel Fitness Space">Hotel Fitness Corridor</option>
-                    <option value="Commercial Gym Campus">Commercial Gym Campus</option>
-                    <option value="Corporate Wellness Suite">Corporate Wellness Space</option>
-                    <option value="Residential Property Development">Residential Property Development</option>
-                    <option value="Bespoke Private Home Gym">Bespoke Private Home Gym</option>
-                    <option value="Institutional Performance Arena">Institutional Sports Arena</option>
-                  </select>
-                </div>
-
-                <div className="space-y-1">
-                  <label className="text-[10px] uppercase font-mono tracking-widest font-bold text-zinc-400 block">Direct Mobile / Call Signature *</label>
-                  <input 
-                    type="tel" 
-                    name="tel"
-                    value={formData.tel}
-                    onChange={handleInputChange}
-                    required
-                    placeholder="e.g. +254 700 000 000"
-                    className="w-full bg-zinc-950 border border-zinc-850 rounded-xl px-4 py-3 text-white text-xs font-light placeholder:text-zinc-700 focus:outline-none focus:border-amber-500/45"
-                  />
-                </div>
-
-                <div className="space-y-1">
-                  <label className="text-[10px] uppercase font-mono tracking-widest font-bold text-zinc-400 block">Design Constraints / Details</label>
-                  <textarea 
-                    name="message"
-                    value={formData.message}
-                    onChange={handleInputChange}
-                    rows={2}
-                    placeholder="e.g. Subfloor vibration targets, expected member volume, custom timber accents requested..."
-                    className="w-full bg-zinc-950 border border-zinc-850 rounded-xl px-4 py-3 text-white text-xs font-light placeholder:text-zinc-700 focus:outline-none focus:border-amber-500/45 resize-none"
-                  />
-                </div>
-
-                <div className="pt-2 space-y-3">
-                  <button 
-                    type="submit"
-                    className="w-full py-4 rounded-xl bg-amber-500 hover:bg-white text-zinc-950 font-bold text-xs uppercase tracking-widest transition-colors block"
-                  >
-                    Submit Project Coordinates
-                  </button>
-                  <div className="flex items-center justify-center gap-2 text-zinc-500 text-[10px] font-mono">
-                    <span>--- OR SELECT DIRECT PORT ---</span>
-                  </div>
-                  <button 
-                    type="button"
-                    onClick={handleWhatsAppRoute}
-                    className="w-full py-3 rounded-xl border border-zinc-800 hover:border-emerald-500/20 bg-zinc-950 text-zinc-400 hover:text-white font-bold text-xs uppercase tracking-widest transition-colors flex items-center justify-center gap-2"
-                  >
-                    <MessageSquare className="w-4 h-4 text-emerald-500" />
-                    <span>WhatsApp Live Coordinator</span>
-                  </button>
-                </div>
-              </form>
-            )}
+            <p className="text-[10px] text-zinc-500 text-center font-mono leading-relaxed uppercase">
+              • ASSIGNED CO-ORDINATOR ASSISTANCE ACTIVE •
+            </p>
           </div>
 
         </div>

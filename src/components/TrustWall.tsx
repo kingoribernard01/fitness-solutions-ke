@@ -109,12 +109,6 @@ export default function TrustWall() {
           })}
         </motion.div>
 
-        {/* Context metadata block as a design detail */}
-        <div className="mt-12 flex flex-col sm:flex-row justify-between items-start sm:items-center text-[10px] font-mono tracking-widest text-zinc-600 uppercase gap-4">
-          <div>PHOTOGRAPHY DIRECTION: Minimalist architectural exposure • Monochrome values • Real-site environments</div>
-          <div>EMOTIONAL GOAL: Absolute authority • Institutional-grade stability • Understated confidence</div>
-        </div>
-
       </div>
     </section>
   );

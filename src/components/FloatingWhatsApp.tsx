@@ -6,7 +6,7 @@ export default function FloatingWhatsApp() {
   const [isOpen, setIsOpen] = useState(false);
   const [hovered, setHovered] = useState(false);
 
-  const phoneNumber = "254700000000"; // Primary business lead line
+  const phoneNumber = "254701165550"; // Primary business lead line
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=Hello%20Fitness%20Solutions%2C%20I%20would%20like%20to%20request%20a%20consultation%20for%20my%20wellness%20space.`;
 
   return (
@@ -69,9 +69,18 @@ export default function FloatingWhatsApp() {
               <p className="text-xs text-zinc-400 leading-relaxed">
                 Connect directly with our lead spatial designer & equipment advisor to discuss your architectural or equipment specifications.
               </p>
-              <div className="p-3 bg-zinc-900/40 border border-zinc-900 rounded-xl space-y-1">
-                <span className="text-[9px] uppercase tracking-wider text-zinc-500 font-mono block">Direct line:</span>
-                <span className="text-xs font-semibold text-zinc-200">+254 700 000 000</span>
+              <div className="p-3 bg-zinc-900/40 border border-zinc-900 rounded-xl space-y-1.5">
+                <span className="text-[9px] uppercase tracking-wider text-zinc-500 font-mono block">Direct lines:</span>
+                <div className="text-xs font-semibold text-zinc-200 space-y-1 font-mono">
+                  <div className="flex justify-between">
+                    <span>TEL 1:</span>
+                    <a href="tel:+254701165550" className="hover:text-amber-500 text-teal-400">+254 701 165 550</a>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>TEL 2:</span>
+                    <a href="tel:+254721638968" className="hover:text-amber-500 text-teal-400">+254 721 638 968</a>
+                  </div>
+                </div>
               </div>
             </div>
 

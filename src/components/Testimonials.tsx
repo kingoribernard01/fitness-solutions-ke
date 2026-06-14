@@ -139,12 +139,6 @@ export default function Testimonials() {
           </a>
         </div>
 
-        {/* Dynamic section indicator */}
-        <div className="mt-16 pt-8 border-t border-zinc-900/60 flex flex-col md:flex-row justify-between text-[10px] uppercase font-mono tracking-widest text-zinc-600 gap-4 text-left">
-          <div>TESTIMONIAL VERIFICATION: Verified site logs • Authorized client contact approval</div>
-          <div>EMOTIONAL GOAL: Profound local credibility • Mitigate risk of luxury failure</div>
-        </div>
-
       </div>
     </section>
   );

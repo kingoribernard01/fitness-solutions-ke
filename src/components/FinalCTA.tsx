@@ -1,35 +1,10 @@
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Send, PhoneCall, CheckCircle, FileSpreadsheet, ShieldCheck, HelpCircle } from "lucide-react";
+import React from "react";
+import { Send, PhoneCall, CheckCircle, FileSpreadsheet, ShieldCheck } from "lucide-react";
 
 export default function FinalCTA() {
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    fullName: "",
-    org: "",
-    projectType: "Commercial Gym",
-    tel: "",
-    details: ""
-  });
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.fullName || !formData.tel) {
-      alert("Please provide at least your full name and telephone contact.");
-      return;
-    }
-    // Simple state update - representing high reliability server receipt
-    setFormSubmitted(true);
-  };
-
   const handleWhatsAppClick = () => {
-    const message = encodeURIComponent(`Hello Fitness Solutions Kenya. I would like to consult on a premium ${formData.projectType || 'project'}.`);
-    window.open(`https://wa.me/254700000000?text=${message}`, "_blank");
+    const message = encodeURIComponent("Hello Fitness Solutions Kenya. I would like to consult on a premium fitness facility project.");
+    window.open(`https://wa.me/254701165550?text=${message}`, "_blank");
   };
 
   return (
@@ -90,8 +65,7 @@ export default function FinalCTA() {
 
               <button 
                 onClick={() => {
-                  const targetForm = document.getElementById("lead-form");
-                  if (targetForm) targetForm.scrollIntoView({ behavior: "smooth" });
+                  window.location.hash = "#/contact";
                 }}
                 className="w-full p-4 rounded-2xl bg-white hover:bg-amber-500 hover:text-zinc-950 active:scale-98 text-zinc-950 font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-2.5 transition-all cursor-pointer"
               >
@@ -102,7 +76,7 @@ export default function FinalCTA() {
               <div className="p-4 bg-zinc-900/60 border border-zinc-800 rounded-2xl space-y-2 text-center sm:text-left">
                 <span className="text-[10px] uppercase font-mono tracking-widest text-zinc-500 font-extrabold block">DIRECT CONTACT COORDINATES //</span>
                 <div className="text-xs space-y-1.5 font-mono text-zinc-400">
-                  <p>TEL: <a href="tel:+254712345678" className="hover:text-amber-500">0712 345 678</a> / <a href="tel:+254734567890" className="hover:text-amber-500">0734 567 890</a></p>
+                  <p>TEL: <a href="tel:+254701165550" className="hover:text-amber-500 text-zinc-200 font-bold">+254 701 165 550</a> / <a href="tel:+254721638968" className="hover:text-amber-500 text-zinc-200 font-bold">+254 721 638 968</a></p>
                   <p>EMAIL: <a href="mailto:projects@fitnesssolutions.co.ke" className="hover:text-amber-500">projects@fitnesssolutions.co.ke</a></p>
                   <p>SUITE: Halmstad House, Karen Main Bypass, Nairobi</p>
                 </div>
@@ -111,161 +85,70 @@ export default function FinalCTA() {
             </div>
 
             {/* Direct Assurance Badges */}
-            <div className="space-y-3.5 pt-4 border-t border-zinc-900 font-mono text-[10px] text-zinc-500">
+            <div className="space-y-3.5 pt-4 border-t border-zinc-905 font-mono text-[10px] text-zinc-500">
               <div className="flex items-center gap-2.5">
                 <CheckCircle className="w-4.5 h-4.5 text-emerald-500 shrink-0" />
                 <span>SLA GUARANTEE: Site audit completed in 48 hours.</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <ShieldCheck className="w-4.5 h-4.5 text-amber-500 shrink-0" />
-                <span>BIOMECHANICAL WARANTY: Global brand standard coverage.</span>
+                <span>BIOMECHANICAL WARRANTY: Global brand standard coverage.</span>
               </div>
             </div>
 
           </div>
 
-          {/* Right Column: High Fidelity Request Form Card */}
-          <div id="lead-form" className="lg:col-span-7 bg-zinc-900/60 backdrop-blur-md rounded-[2rem] border border-zinc-800/80 p-8 shadow-2xl relative">
-            <AnimatePresence mode="wait">
-              {!formSubmitted ? (
-                <motion.form 
-                  key="form"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  onSubmit={handleSubmit}
-                  className="space-y-5 text-left"
-                >
-                  <div className="space-y-0.5">
-                    <span className="text-[9px] uppercase font-mono tracking-widest text-amber-500 font-extrabold">TRANSPARENT ARCHIVE REGISTER</span>
-                    <h3 className="text-xl font-bold text-white">Request Architectural Consultation</h3>
-                  </div>
+          {/* Right Column: High Fidelity Information Card & Secure Link */}
+          <div className="lg:col-span-7 bg-zinc-900/60 backdrop-blur-md rounded-[2rem] border border-zinc-800/80 p-8 md:p-12 shadow-2xl relative flex flex-col justify-between space-y-8 min-h-[420px]">
+            <div className="absolute top-0 right-0 p-4 opacity-[0.03] select-none text-9xl font-black font-mono">
+              FS
+            </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-1">
-                      <label className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 block">Full Name *</label>
-                      <input 
-                        type="text" 
-                        name="fullName"
-                        required
-                        value={formData.fullName}
-                        onChange={handleInputChange}
-                        placeholder="e.g. David Ondari" 
-                        className="w-full p-3 bg-zinc-950 border border-zinc-800 rounded-xl text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-amber-500 transition-colors"
-                      />
-                    </div>
-                    <div className="space-y-1">
-                      <label className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 block">Telephone Number *</label>
-                      <input 
-                        type="tel" 
-                        name="tel"
-                        required
-                        value={formData.tel}
-                        onChange={handleInputChange}
-                        placeholder="e.g. +254 712 345 678" 
-                        className="w-full p-3 bg-zinc-950 border border-zinc-800 rounded-xl text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-amber-500 transition-colors"
-                      />
-                    </div>
-                  </div>
+            <div className="space-y-6 text-left">
+              <div className="space-y-1">
+                <span className="text-[9px] uppercase font-mono tracking-widest text-amber-500 font-extrabold block">B2B SECURED DESIGN CLINIC</span>
+                <h3 className="text-2xl font-light text-white leading-tight">
+                  Your Project Layout is Custom-Engineered by Our Experts
+                </h3>
+              </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-1">
-                      <label className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 block">Organization / Venue Name</label>
-                      <input 
-                        type="text" 
-                        name="org"
-                        value={formData.org}
-                        onChange={handleInputChange}
-                        placeholder="e.g. Serena Hotels" 
-                        className="w-full p-3 bg-zinc-950 border border-zinc-800 rounded-xl text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-amber-500 transition-colors"
-                      />
-                    </div>
-                    <div className="space-y-1">
-                      <label className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 block">Project Classification</label>
-                      <select 
-                        name="projectType"
-                        value={formData.projectType}
-                        onChange={handleInputChange}
-                        className="w-full p-3 bg-zinc-950 border border-zinc-800 rounded-xl text-xs text-zinc-300 focus:outline-none focus:border-amber-500 transition-colors"
-                      >
-                        <option value="Commercial Gym">Commercial Fitness Centre</option>
-                        <option value="Home Gym">Home Gym Sanctuary</option>
-                        <option value="Hospitality Suite">Hotel or Resort Facility</option>
-                        <option value="Residential">Apartment Development</option>
-                        <option value="Educational">School or Institution</option>
-                        <option value="Corporate Wellness">Corporate Rest Station</option>
-                      </select>
-                    </div>
-                  </div>
+              <p className="text-zinc-400 text-sm font-light leading-relaxed">
+                Rather than standard catalog selling, your facility specifications will be designed in real-time coordinates under certified architectural supervision.
+              </p>
 
-                  <div className="space-y-1">
-                    <label className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 block">Project Details & Spatial Dimensions (m²)</label>
-                    <textarea 
-                      name="details"
-                      rows={3}
-                      value={formData.details}
-                      onChange={handleInputChange}
-                      placeholder="e.g. Approx 150m², requesting complete sound isolation barrier plates..."
-                      className="w-full p-3 bg-zinc-950 border border-zinc-800 rounded-xl text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-amber-500 transition-colors resize-none"
-                    />
-                  </div>
+              {/* THREE REFINED VALUES */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="p-4 bg-zinc-950/80 rounded-xl border border-zinc-900 space-y-1">
+                  <span className="text-amber-500 font-bold font-mono text-[10px]">01 // 2D & 3D PLANS</span>
+                  <p className="text-xs text-zinc-350">Accurate spacing layout configurations mapping custom cardio & weights.</p>
+                </div>
+                <div className="p-4 bg-zinc-950/80 rounded-xl border border-zinc-900 space-y-1">
+                  <span className="text-amber-500 font-bold font-mono text-[10px]">02 // BIOMECHANICAL MATCH</span>
+                  <p className="text-xs text-zinc-350">Calibration of weight load parameters based on target user volume velocity.</p>
+                </div>
+                <div className="p-4 bg-zinc-950/80 rounded-xl border border-zinc-900 space-y-1">
+                  <span className="text-amber-500 font-bold font-mono text-[10px]">03 // ACOUSTIC SPECS</span>
+                  <p className="text-xs text-zinc-350">Subfloor slab ratings, architectural vibration absorption buffers, and noise isolation.</p>
+                </div>
+                <div className="p-4 bg-zinc-950/80 rounded-xl border border-zinc-900 space-y-1">
+                  <span className="text-amber-500 font-bold font-mono text-[10px]">04 // RAPID EMERGENCY SLA</span>
+                  <p className="text-xs text-zinc-350">Uptime coverage guarantees and fast response from our Nairobi parts hub.</p>
+                </div>
+              </div>
+            </div>
 
-                  <button 
-                    type="submit"
-                    className="w-full py-4 rounded-xl bg-amber-500 hover:bg-white text-zinc-950 font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
-                  >
-                    <span>Submit Strategic Proposal Request</span>
-                    <Send className="w-3.5 h-3.5" />
-                  </button>
-
-                  <p className="text-[9px] font-mono text-zinc-500 text-center leading-relaxed">
-                    By submitting, your data is securely logged in our Karen headquarters pipeline. A certified spatial engineer will review your dimensions within 24 hours.
-                  </p>
-
-                </motion.form>
-              ) : (
-                <motion.div 
-                  key="success"
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="space-y-6 text-center py-12"
-                >
-                  <div className="w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto border border-emerald-500/30">
-                    <CheckCircle className="w-8 h-8" />
-                  </div>
-                  
-                  <div className="space-y-2">
-                    <h3 className="text-2xl font-bold text-white">Proposal Request Recieved</h3>
-                    <p className="text-xs text-zinc-400 max-w-md mx-auto leading-relaxed">
-                      Thank you, <span className="text-white font-bold">{formData.fullName}</span>. Your request for a <span className="text-amber-500 font-bold">{formData.projectType}</span> layout audit has been registered securely.
-                    </p>
-                  </div>
-
-                  <div className="p-4 bg-zinc-950 rounded-2xl max-w-sm mx-auto border border-zinc-800 text-left space-y-2 text-[11px] font-mono text-zinc-400">
-                    <p className="text-amber-400 font-bold">NEXT SLA STEPS:</p>
-                    <p>1. Call validation directly to <span className="text-white font-mono">{formData.tel}</span> (within 4 hours).</p>
-                    <p>2. Generation of 3D floor drafting variables.</p>
-                    <p>3. Delivery of local site visit schedule clearance.</p>
-                  </div>
-
-                  <button 
-                    onClick={() => setFormSubmitted(false)}
-                    className="px-6 py-2 bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all cursor-pointer"
-                  >
-                    Modify Request Details
-                  </button>
-
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {/* HIGH-IMPACT REDIRECTION LINK */}
+            <button
+              onClick={() => {
+                window.location.hash = "#/contact";
+              }}
+              className="w-full py-4 rounded-xl bg-amber-500 hover:bg-white text-zinc-950 font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-amber-500/10 active:translate-y-0.5"
+            >
+              <span>Proceed to secure contact desk</span>
+              <Send className="w-4 h-4 ml-1" />
+            </button>
           </div>
 
-        </div>
-
-        {/* Dynamic bottom detail banner */}
-        <div className="mt-16 pt-8 border-t border-zinc-900/60 flex flex-col md:flex-row justify-between text-[10px] uppercase font-mono tracking-widest text-zinc-600 gap-4">
-          <div>COMPILATION META: Apple-style Conversion Engine • Verified Leads Pipeline • Multi-tier Action Links</div>
-          <div>EMOTIONAL GOAL: Irresistible desire to commit • High security assurance • Ultimate trust closure</div>
         </div>
 
       </div>

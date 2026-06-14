@@ -1,21 +1,21 @@
 import React, { useState, useEffect } from "react";
 import Navbar from "./components/Navbar";
-import ShutterHero from "./components/ShutterHero"; // Section 1: Hero
-import TrustWall from "./components/TrustWall"; // Section 2: Trusted by Leading Organizations
-import SectorsGrid from "./components/SectorsGrid"; // Section 3: Who We Serve
-import FeaturedProjects from "./components/FeaturedProjects"; // Section 4: Featured Projects Showcase
-import EndToEndSolutions from "./components/EndToEndSolutions"; // Section 5: End to End Methodology
-import ProductShowcase from "./components/ProductShowcase"; // Section 6: Outcome Product Showcase
-import WhyUs from "./components/WhyUs"; // Section 7: Strategic Trust & Benefits
-import Testimonials from "./components/Testimonials"; // Section 8: Elite Testimonials
-import AboutPreview from "./components/AboutPreview"; // Section 9: Strategic About Context
-import FinalCTA from "./components/FinalCTA"; // Section 10: Master Call to Action Panel
+import ShutterHero from "./components/ShutterHero";
+import TrustWall from "./components/TrustWall";
+import SectorsGrid from "./components/SectorsGrid";
+import FeaturedProjects from "./components/FeaturedProjects";
+import EndToEndSolutions from "./components/EndToEndSolutions";
+import ProductShowcase from "./components/ProductShowcase";
+import WhyUs from "./components/WhyUs";
+import Testimonials from "./components/Testimonials";
+import AboutPreview from "./components/AboutPreview";
+import FinalCTA from "./components/FinalCTA";
 import Footer from "./components/Footer";
-import SolutionsView from "./components/SolutionsView"; // Dedicated high-end Solutions page with 12 sections
-import ProjectsView from "./components/ProjectsView"; // Dedicated luxury Projects/Portfolio page with 11 sections
-import ProductsView from "./components/ProductsView"; // Dedicated non-ecommerce Products/Advisory page with 15 sections
-import AboutView from "./components/AboutView"; // Dedicated high-fidelity About page with 13 sections
-import ContactView from "./components/ContactView"; // Comprehensive Contact page with 10 sections
+import SolutionsView from "./components/SolutionsView";
+import ProjectsView from "./components/ProjectsView";
+import ProductsView from "./components/ProductsView";
+import AboutView from "./components/AboutView";
+import ContactView from "./components/ContactView";
 import FloatingWhatsApp from "./components/FloatingWhatsApp";
 
 export default function App() {

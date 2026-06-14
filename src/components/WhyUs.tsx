@@ -108,12 +108,6 @@ export default function WhyUs() {
           })}
         </div>
 
-        {/* Dynamic bottom analytics detail */}
-        <div className="mt-16 pt-8 border-t border-zinc-900/60 flex flex-col md:flex-row justify-between text-[10px] uppercase font-mono tracking-widest text-zinc-600 gap-4">
-          <div>METRICS STANDARD: 15+ Years East African Presence • Direct Partnership with global leading brands</div>
-          <div>EMOTIONAL GOAL: Eradicate purchase friction • Establish robust technical authority</div>
-        </div>
-
       </div>
     </section>
   );

@@ -26,32 +26,9 @@ import {
 export default function ProductsView({ onViewHome }: { onViewHome: () => void }) {
   const [activeTab, setActiveTab] = useState<"cardio" | "strength" | "weights" | "functional" | "commercial" | "accessories">("cardio");
   const [selectedUserGroup, setSelectedUserGroup] = useState<string>("hotels");
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    fullName: "",
-    org: "",
-    equipmentNeeds: "Complete Commercial Setup",
-    tel: "",
-    customDetails: ""
-  });
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.fullName || !formData.tel) {
-      alert("Please provide your name and phone number so our consultants can reach out.");
-      return;
-    }
-    setFormSubmitted(true);
-  };
-
   const handleWhatsAppClick = () => {
-    const message = encodeURIComponent(`Hello Fitness Solutions Kenya. We would like to consult on premium equipment for our facility: ${formData.equipmentNeeds}.`);
-    window.open(`https://wa.me/254700000000?text=${message}`, "_blank");
+    const message = encodeURIComponent("Hello Fitness Solutions Kenya. We would like to consult on premium equipment for our facility.");
+    window.open(`https://wa.me/254701165550?text=${message}`, "_blank");
   };
 
   return (
@@ -997,8 +974,7 @@ export default function ProductsView({ onViewHome }: { onViewHome: () => void })
 
                 <button 
                   onClick={() => {
-                    const el = document.getElementById("quote-card-form");
-                    if (el) el.scrollIntoView({ behavior: "smooth" });
+                    window.location.hash = "#/contact";
                   }}
                   className="w-full p-4 rounded-2xl bg-white hover:bg-amber-500 hover:text-zinc-950 active:scale-98 text-zinc-950 font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-2.5 transition-all cursor-pointer"
                 >
@@ -1008,133 +984,43 @@ export default function ProductsView({ onViewHome }: { onViewHome: () => void })
 
                 <div className="p-4 bg-zinc-900/60 border border-zinc-800 rounded-2xl text-xs space-y-2 font-mono text-zinc-400">
                   <span className="text-[10px] font-bold text-amber-500 uppercase block pb-1 border-b border-zinc-850">DIRECT COORDINATES //</span>
-                  <p>TEL: <a href="tel:+254712345678" className="hover:text-amber-500 font-bold text-zinc-200">0712 345 678</a></p>
+                  <p>TEL: <a href="tel:+254701165550" className="hover:text-amber-500 font-bold text-zinc-200">+254 701 165 550</a> / <a href="tel:+254721638968" className="hover:text-amber-500 font-bold text-zinc-200">+254 721 638 968</a></p>
                   <p>EMAIL: <a href="mailto:showroom@fitnesssolutions.co.ke" className="hover:text-amber-500 font-bold text-zinc-200">showroom@fitnesssolutions.co.ke</a></p>
                   <p>HQ ADDRESS: Karen Bypass Interchange, Nairobi</p>
                 </div>
               </div>
             </div>
 
-            {/* Structured Card Request forms */}
-            <div id="quote-card-form" className="lg:col-span-7 bg-zinc-900/60 backdrop-blur-md border border-zinc-850 p-8 rounded-[2rem] shadow-2xl relative w-full">
-              <AnimatePresence mode="wait">
-                {!formSubmitted ? (
-                  <motion.form 
-                    key="form"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    onSubmit={handleSubmit}
-                    className="space-y-5"
-                  >
-                    <div>
-                      <span className="text-[9px] font-mono text-amber-500 font-extrabold uppercase">FS-PRO SECURE SHOWROOM PORTAL</span>
-                      <h3 className="text-xl font-bold text-white uppercase tracking-tight">Request Equipment Calibration</h3>
-                    </div>
+            {/* Redirection Panel for Core Contact Form */}
+            <div id="quote-card-form" className="lg:col-span-7 bg-zinc-900/60 backdrop-blur-md border border-zinc-850 p-8 md:p-12 rounded-[2rem] shadow-2xl relative w-full flex flex-col justify-between min-h-[400px]">
+              <div className="space-y-4 text-left">
+                <span className="text-[9px] font-mono text-amber-500 font-extrabold uppercase">
+                  FS-PRO SECURE SHOWROOM PORTAL
+                </span>
+                <h3 className="text-3xl font-light text-white uppercase tracking-tight leading-tight">
+                  Request Equipment Calibration
+                </h3>
+                <p className="text-zinc-400 text-sm font-light leading-relaxed">
+                  Our official hardware allocation and 3D environment modeling tools are managed collectively on our central Contact page. 
+                  Specify your exact gym category and dimensional specs there to receive a certified technical layout plan directly from our Nairobi design office.
+                </p>
+              </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="space-y-1">
-                        <label className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block pb-1">Full Name *</label>
-                        <input 
-                          type="text" 
-                          name="fullName"
-                          required
-                          value={formData.fullName}
-                          onChange={handleInputChange}
-                          className="w-full p-3 bg-zinc-950 border border-zinc-805 border-zinc-800 rounded-xl text-xs text-white placeholder-zinc-650 placeholder-zinc-600 focus:outline-none focus:border-amber-550 focus:border-amber-500 transition-colors"
-                          placeholder="Your Name"
-                        />
-                      </div>
-                      <div className="space-y-1">
-                        <label className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block pb-1">Phone Number *</label>
-                        <input 
-                          type="tel" 
-                          name="tel"
-                          required
-                          value={formData.tel}
-                          onChange={handleInputChange}
-                          className="w-full p-3 bg-zinc-950 border border-zinc-805 border-zinc-800 rounded-xl text-xs text-white placeholder-zinc-650 placeholder-zinc-600 focus:outline-none focus:border-amber-550 focus:border-amber-500 transition-colors"
-                          placeholder="+254 7..."
-                        />
-                      </div>
-                    </div>
+              <div className="space-y-4 pt-6">
+                <button 
+                  onClick={() => {
+                    window.location.hash = "#/contact";
+                  }}
+                  className="w-full py-4 rounded-xl bg-amber-500 hover:bg-white text-zinc-950 font-bold text-xs uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer active:translate-y-0.5"
+                >
+                  <span>Go to Core Contact Form</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="space-y-1">
-                        <label className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block pb-1">ORGANIZATION BRAND</label>
-                        <input 
-                          type="text" 
-                          name="org"
-                          value={formData.org}
-                          onChange={handleInputChange}
-                          className="w-full p-3 bg-zinc-950 border border-zinc-805 border-zinc-800 rounded-xl text-xs text-white placeholder-zinc-650 placeholder-zinc-650 focus:outline-none focus:border-amber-550 focus:border-amber-500 transition-colors"
-                          placeholder="Organization name"
-                        />
-                      </div>
-                      <div className="space-y-1">
-                        <label className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block pb-1">curated equipment request</label>
-                        <select 
-                          name="equipmentNeeds"
-                          value={formData.equipmentNeeds}
-                          onChange={handleInputChange}
-                          className="w-full p-3 bg-zinc-950 border border-zinc-800 rounded-xl text-xs text-white focus:outline-none focus:border-amber-500 transition-colors"
-                        >
-                          <option value="Complete Commercial Setup">Complete Commercial Suite</option>
-                          <option value="Curated Hotel Spa Range">Curated Hotel Spa Range</option>
-                          <option value="Corporate Space Platform">Corporate Space Platform</option>
-                          <option value="Private Home Sanctuary Layout">Private Home Sanctuary Layout</option>
-                          <option value="Acoustic Shock Rubber Flooring Accessories">Acoustic Shock Rubber Flooring & Accessories</option>
-                        </select>
-                      </div>
-                    </div>
-
-                    <div className="space-y-1">
-                      <label className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block pb-1">Layout constraints & expected metrics</label>
-                      <textarea 
-                        name="customDetails"
-                        value={formData.customDetails}
-                        onChange={handleInputChange}
-                        rows={4}
-                        className="w-full p-3 bg-zinc-950 border border-zinc-805 border-zinc-800 rounded-xl text-xs text-white placeholder-zinc-650 placeholder-zinc-600 focus:outline-none focus:border-amber-550 focus:border-amber-500 transition-colors resize-none"
-                        placeholder="Please elaborate on your approximate floor area, expected peak volumes, or any physical sound insulation parameters..."
-                      />
-                    </div>
-
-                    <button 
-                      type="submit"
-                      className="w-full py-4 rounded-xl bg-amber-500 text-zinc-950 hover:bg-white text-xs font-bold uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2 font-sans cursor-pointer active:translate-y-0.5"
-                    >
-                      <span>Transmit Calibration Specifications</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
-                  </motion.form>
-                ) : (
-                  <motion.div 
-                    key="success"
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="py-12 text-center space-y-6"
-                  >
-                    <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500 mx-auto">
-                      <Check className="w-8 h-8" />
-                    </div>
-                    <div className="space-y-2">
-                      <span className="text-[10px] font-mono text-emerald-505 text-emerald-500 font-extrabold uppercase">CALIBRATION TRANSMISSION REGISTERED</span>
-                      <h4 className="text-2xl font-bold text-white uppercase tracking-tight">Specifications Transmitted</h4>
-                      <p className="text-zinc-400 text-xs font-light leading-relaxed max-w-md mx-auto">
-                        Your physical environment coordinates have been securely mapped to our project queue. A certified hardware calibration director will contact you within 2 business hours.
-                      </p>
-                    </div>
-
-                    <button 
-                      onClick={() => setFormSubmitted(false)}
-                      className="px-6 py-2.5 rounded-xl border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700 text-xs font-mono lowercase tracking-widest mt-4"
-                    >
-                      [transmit another coordinate set]
-                    </button>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                <p className="text-[10px] text-zinc-500 text-center font-mono uppercase tracking-wider">
+                  &bull; CALIBRATION COMPLIANCE DISPATCH: 2 HOURS &bull;
+                </p>
+              </div>
             </div>
 
           </div>

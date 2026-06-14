@@ -18,50 +18,43 @@ export default function EndToEndSolutions() {
       num: "01",
       title: "Consultation & Feasibility",
       icon: Compass,
-      desc: "We analyze your footprint, structural load limits, demographic targets, and aesthetic parameters. Before a single machine is chosen, we evaluate the spatial math.",
-      detail: "In-situ acoustic testing, moisture level assessments, and target audience demographic velocity modeling."
+      desc: "We analyze your footprint, structural load limits, target audience density, and aesthetic parameters. Before a single machine is chosen, we evaluate the spatial planning."
     },
     {
       num: "02",
       title: "Strategic Facility Planning",
       icon: Map,
-      desc: "Our architectural experts generate optimized physical traffic layouts. We establish clear line-of-sight configurations and maximize safety margins around high-duty zones.",
-      detail: "Zoning matrices, user flow vectors, and optimal ambient lighting natural direction planning."
+      desc: "Our architectural experts generate optimized physical traffic layouts. We establish clear line-of-sight configurations and maximize safety margins around high-duty zones."
     },
     {
       num: "03",
       title: "Bespoke 3D Facility Design",
       icon: Layers,
-      desc: "Using state-of-the-art computer-aided tools, we curate high-fidelity architectural rendering drafts. You will walk through the exact space digitally before commitment.",
-      detail: "Complete texture mapped walk-throughs, light emission tests, custom material mockups."
+      desc: "Using state-of-the-art computer-aided tools, we curate high-fidelity architectural rendering drafts. You will walk through the exact space digitally before commitment."
     },
     {
       num: "04",
       title: "Premium Equipment Supply",
       icon: Settings,
-      desc: "Direct authorized curation of world-exclusive brands. Halmstad weights, Cesena bio-benches, and custom-stitched Italian upholstery imported specifically for you.",
-      detail: "Strict compliance selection matching regional voltage standards and mechanical warranties."
+      desc: "Direct authorized curation of world-exclusive brands. Halmstad weights, Cesena bio-benches, and custom-stitched upholstery imported specifically for your project."
     },
     {
       num: "05",
       title: "Professional Installation",
       icon: Hammer,
-      desc: "Our highly trained certified engineers secure, bolt, anchor, level, and calibrate every machine with surgical tolerances on absolute centerlines.",
-      detail: "Concrete laser alignment, computerized motor tension matching, stress test clearances."
+      desc: "Our highly trained certified engineers secure, bolt, anchor, level, and calibrate every machine with surgical tolerances on absolute centerlines."
     },
     {
       num: "06",
       title: "Sovereign Maintenance",
       icon: HeartHandshake,
-      desc: "Proactive monthly inspection schedules that entirely bypass failures. We log and optimize cable tensions, guide-rod alignments, and software telemetry.",
-      detail: "Custom service intervals, biometric testing parameters, automated wear alerts."
+      desc: "Proactive monthly inspection schedules that entirely bypass failures. We log and optimize cable tensions, guide-rod alignments, and overall operation durability."
     },
     {
       num: "07",
       title: "Elite Technical Support",
       icon: Wrench,
-      desc: "A rapid-action engineering squad standby with immediate localized replacement parts. Your wellness facilities will never suffer unnecessary downtime.",
-      detail: "Direct 24-hour priority escalation channels and on-site expert dispatch SLAs."
+      desc: "A rapid-action engineering squad standby with immediate localized replacement parts. Your wellness facilities will never suffer unnecessary downtime."
     }
   ];
 
@@ -114,7 +107,7 @@ export default function EndToEndSolutions() {
                 key={step.num}
                 onMouseEnter={() => setHoveredIndex(index)}
                 onMouseLeave={() => setHoveredIndex(null)}
-                className={`p-8 rounded-3xl border transition-all duration-300 flex flex-col justify-between h-[360px] text-left cursor-default ${
+                className={`p-8 rounded-3xl border transition-all duration-300 flex flex-col justify-between h-[280px] text-left cursor-default ${
                   isHovered 
                     ? "border-amber-500 bg-amber-500/5 shadow-2xl" 
                     : "border-zinc-900 bg-zinc-950 hover:border-zinc-800"
@@ -146,20 +139,12 @@ export default function EndToEndSolutions() {
                   </p>
                 </div>
 
-                {/* Deep engineering technical detail (hidden default, beautiful touch) */}
-                <div className="mt-4 pt-3 border-t border-zinc-900/80">
-                  <div className="text-[9px] font-mono text-zinc-500 uppercase tracking-wider leading-relaxed">
-                    <span className="font-extrabold text-amber-500/80 block mb-0.5">TECHNICAL SLA:</span>
-                    {step.detail}
-                  </div>
-                </div>
-
               </div>
             );
           })}
 
           {/* Dynamic final card: CTA Block */}
-          <div className="p-8 rounded-3xl border border-dashed border-zinc-800 bg-zinc-950 flex flex-col justify-between h-[360px] text-left">
+          <div className="p-8 rounded-3xl border border-dashed border-zinc-800 bg-zinc-950 flex flex-col justify-between h-[280px] text-left">
             <div className="p-3 bg-amber-500/10 text-amber-500 rounded-xl w-fit">
               <Sparkles className="w-5 h-5" />
             </div>
@@ -180,12 +165,6 @@ export default function EndToEndSolutions() {
             </a>
           </div>
 
-        </div>
-
-        {/* Photography direction block */}
-        <div className="mt-16 pt-8 border-t border-zinc-900/60 flex flex-col md:flex-row justify-between text-[10px] uppercase font-mono tracking-widest text-zinc-600 gap-4">
-          <div>PHOTOGRAPHY INSTRUCTIONS: Engineers in tactical black branded outfits • Measuring calipers • Tablet-based CAD blueprints</div>
-          <div>EMOTIONAL GOAL: Profound system confidence • Highly procedural • Clean execution guarantee</div>
         </div>
 
       </div>
